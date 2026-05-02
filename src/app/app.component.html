@@ -1,0 +1,101 @@
+<div class="row">
+  <div class="col-8">
+    <div class="card">
+      <div class="card-header bg-success">
+          <h6>Employee List</h6>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-12">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <td>Sr No</td>
+                  <td>Name</td>
+                  <td>Contact No</td>
+                  <td>Email-Id</td>
+                  <td class="text-center">Action</td>
+                </tr>
+              </thead>
+              <tbody>
+                @if(employeeList.length > 0) {
+                  @for(item of employeeList; track $index)
+                  {
+                    <tr>
+                      <td>{{ $index+1 }}</td>
+                      <td>{{ item.name }}</td>
+                      <td>{{ item.contactNo }}</td>
+                      <td>{{ item.emailId }}</td>
+                      <td class="text-center">
+                        <button class="btn btn-primary" (click)="onEdit(item)">Edit</button>
+                        <button class="btn btn-danger mx-2" (click)="onRemove(item.empId)">Remove</button>
+                      </td>
+                    </tr>
+                  }
+                } @else {
+                  <tr>
+                    <td colspan="5" class="text-center">No Data</td>
+                  </tr>
+                }
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-4">
+    <div class="card">
+      <div class="card-header">
+        New Employee
+      </div>
+      <div class="card-body">
+        <form [formGroup] = "employeeForm">
+          <div class="row">
+            <div class="col-12">
+              <label for="">Name</label>
+              <input type="text" formControlName="name" class="form-control">
+            </div>
+            <div class="col-6">
+              <label for="">Email-Id</label>
+              <input type="text" formControlName="emailId" class="form-control">
+            </div>
+            <div class="col-6">
+              <label for="">Contact No</label>
+              <input type="text" formControlName="contactNo" class="form-control">
+            </div>
+            <div class="col-6">
+              <label for="">City</label>
+              <input type="text" formControlName="city" class="form-control">
+            </div>
+            <div class="col-6">
+              <label for="">State</label>
+              <input type="text" formControlName="state" class="form-control">
+            </div>
+            <div class="col-6">
+              <label for="">Pin code</label>
+              <input type="text" formControlName="pincode" class="form-control">
+            </div>
+            <div class="col-12">
+              <label for="">Address</label>
+              <textarea formControlName="address" class="form-control"></textarea>
+            </div>
+          </div>
+          <div class="row pt-2">
+            <div class="col-6 text-center">
+              <button class="btn btn-secondary" (click)="onReset()">Reset</button>
+            </div>
+            <div class="col-6 text-center">
+              @if(employeeForm.controls['empId'].value == '0') {
+                <button class="btn btn-success" (click)="onSave()">Save Employee</button>
+              } @else {
+                 <button class="btn btn-warning" (click)="onUpdate()">Update Employee</button>
+              }
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
